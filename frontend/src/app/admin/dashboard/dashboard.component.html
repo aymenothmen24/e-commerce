@@ -1,0 +1,46 @@
+<div class="admin-page">
+  <div class="container">
+    <div class="page-header">
+      <h1>📊 Dashboard Admin</h1>
+      <div class="admin-nav">
+        <a routerLink="/admin/products" class="nav-btn">🗂️ Produits</a>
+        <a routerLink="/admin/orders" class="nav-btn">📦 Commandes</a>
+      </div>
+    </div>
+
+    <div class="loading" *ngIf="loading"><div class="spinner"></div></div>
+
+    <ng-container *ngIf="!loading && stats">
+      <div class="stats-grid">
+        <div
+          class="stat-card"
+          *ngFor="let card of statCards"
+          [style.border-left-color]="card.color"
+        >
+          <div class="stat-icon">{{ card.icon }}</div>
+          <div class="stat-body">
+            <p class="stat-label">{{ card.label }}</p>
+            <h2 class="stat-value">{{ card.value }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ ICI, DANS le ng-container -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3 class="chart-title">📈 Chiffre d'affaires mensuel</h3>
+          <canvas #revenueCanvas height="120"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3 class="chart-title">🥧 Statut des commandes</h3>
+          <div class="pie-wrapper">
+            <canvas #clientsCanvas></canvas>
+          </div>
+        </div>
+      </div>
+
+    </ng-container> <!-- ✅ fermé APRÈS les charts -->
+
+  </div>
+</div>

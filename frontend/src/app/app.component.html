@@ -1,0 +1,27 @@
+<app-navbar></app-navbar>
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <span>🛒 ShopApp</span>
+      <p>Votre boutique e-commerce FatyShop</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Navigation</h4>
+        <a routerLink="/">Accueil</a>
+        <a routerLink="/products">Produits</a>
+      </div>
+      <div>
+        <h4>Compte</h4>
+        <a routerLink="/orders">Commandes</a>
+        <a routerLink="/auth/login">Connexion</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ShopApp — Aymen Othmen Fatma Kchaou</p>
+  </div>
+</footer>

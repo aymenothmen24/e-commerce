@@ -1,0 +1,104 @@
+<div class="page-layout">
+
+  <aside class="sidebar">
+    <h3 class="sidebar-title">Filtres</h3>
+
+    <div class="filter-section">
+      <h4>Catégories</h4>
+      <ul class="cat-list">
+        <li [class.active]="!selectedCategory" (click)="filterByCategory(null)">Toutes</li>
+        <li
+          *ngFor="let cat of categories"
+          [class.active]="selectedCategory === cat.id"
+          (click)="filterByCategory(cat.id)"
+        >{{ cat.name }}</li>
+      </ul>
+    </div>
+
+    <button (click)="resetFilters()" class="btn-reset">Réinitialiser</button>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="content-header">
+      <div>
+        <h1 class="page-title">
+          <ng-container *ngIf="searchQuery">
+            Résultats pour "{{ searchQuery }}"
+          </ng-container>
+          <ng-container *ngIf="!searchQuery && selectedCategory">
+            {{ getCategoryName() }}
+          </ng-container>
+          <ng-container *ngIf="!searchQuery && !selectedCategory">
+            Tous les produits
+          </ng-container>
+        </h1>
+
+        <p class="result-count" *ngIf="pageData">
+          {{ pageData?.totalElements }} produit(s)
+        </p>
+      </div>
+    </div>
+
+    <div class="products-grid" *ngIf="loading">
+      <div class="skeleton-card" *ngFor="let s of skeletons"></div>
+    </div>
+
+    <ng-container *ngIf="!loading">
+
+      <div class="empty-state" *ngIf="products.length === 0">
+        <h3>Aucun produit trouvé</h3>
+        <button (click)="resetFilters()" class="btn-primary">
+          Voir tous les produits
+        </button>
+      </div>
+
+      <div class="products-grid" *ngIf="products.length > 0">
+        <app-product-card
+          *ngFor="let p of products"
+          [product]="p"
+        ></app-product-card>
+      </div>
+
+      <nav
+        class="pagination"
+        *ngIf="pageData && pageData.totalPages > 1"
+        aria-label="Navigation des pages"
+      >
+        <button
+          class="pag-btn pag-nav"
+          (click)="goToPage(currentPage - 1)"
+          [disabled]="currentPage === 0"
+          aria-label="Page précédente"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button
+          *ngFor="let p of getPages()"
+          class="pag-btn pag-page"
+          [class.active]="p === currentPage"
+          (click)="goToPage(p)"
+          [attr.aria-current]="p === currentPage ? 'page' : null"
+        >
+          {{ p + 1 }}
+        </button>
+
+        <button
+          class="pag-btn pag-nav"
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage >= (pageData?.totalPages ?? 0) - 1"
+          aria-label="Page suivante"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </nav>
+
+    </ng-container>
+  </main>
+
+</div>

@@ -1,0 +1,70 @@
+<div class="order-detail-page">
+  <div class="container">
+
+    <div class="loading" *ngIf="loading"><div class="spinner"></div></div>
+
+    <ng-container *ngIf="!loading && order">
+      <div class="page-header">
+        <a routerLink="/orders" class="back-link">← Mes commandes</a>
+        <div class="header-right">
+          <h1>Commande {{ order.orderNumber }}</h1>
+          <span class="status-badge" [attr.data-status]="order.status">{{ getStatusLabel(order.status) }}</span>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+
+        <!-- Articles -->
+        <div class="detail-card full-width">
+          <h3>🛍️ Articles commandés</h3>
+          <div class="items-table">
+            <div class="table-header">
+              <span>Produit</span><span>Prix unitaire</span><span>Quantité</span><span>Sous-total</span>
+            </div>
+            <div class="table-row" *ngFor="let item of order.items">
+              <div class="item-col">
+                <img [src]="item.productImage || 'assets/no-image.png'" [alt]="item.productName" />
+                <span>{{ item.productName }}</span>
+              </div>
+              <span>{{ item.priceAtOrder | number:'1.2-2' }} DT</span>
+              <span>{{ item.quantity }}</span>
+              <span class="subtotal">{{ item.subtotal | number:'1.2-2' }} DT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Totaux -->
+        <div class="detail-card">
+          <h3>💰 Récapitulatif</h3>
+          <div class="totals">
+            <div class="total-row"><span>Sous-total</span><span>{{ order.subtotal | number:'1.2-2' }} DT</span></div>
+            <div class="total-row discount" *ngIf="order.discountAmount > 0">
+              <span>-{{ order.discountAmount | number:'1.2-2' }} DT</span>
+            </div>
+            <div class="total-row"><span>Livraison</span><span>{{ order.shippingCost | number:'1.2-2' }} DT</span></div>
+            <div class="total-row grand"><span>Total</span><span>{{ order.totalAmount | number:'1.2-2' }} DT</span></div>
+          </div>
+        </div>
+
+        <!-- Adresse -->
+        <div class="detail-card" *ngIf="order.shippingAddress">
+          <h3>📦 Adresse de livraison</h3>
+          <div class="address-block">
+            <p>{{ order.shippingAddress }}</p>
+          </div>
+        </div>
+
+        <!-- Paiement -->
+        <div class="detail-card">
+          <h3>💳 Paiement</h3>
+          <div class="info-rows">
+            <div class="info-row"><span>Méthode</span><strong>{{ order.paymentMethod }}</strong></div>
+          </div>
+        </div>
+
+
+      </div>
+    </ng-container>
+
+  </div>
+</div>

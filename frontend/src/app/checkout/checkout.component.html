@@ -1,0 +1,97 @@
+<div class="checkout-page">
+  <div class="container">
+    <h1 class="page-title">Finaliser la commande</h1>
+
+    <div class="empty-state" *ngIf="!cart || cart.items.length === 0">
+      <p>Votre panier est vide.</p>
+      <a routerLink="/products" class="btn-primary">Retour aux produits</a>
+    </div>
+
+    <div class="checkout-layout" *ngIf="cart && cart.items.length > 0">
+
+      <!-- Formulaire -->
+      <div class="checkout-form">
+
+        <div class="form-section">
+          <h3>📦 Adresse de livraison</h3>
+          <form [formGroup]="addressForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Rue *</label>
+                <input type="text" formControlName="street" placeholder="12 Rue Habib Bourguiba" />
+              </div>
+              <div class="form-group">
+                <label>Ville *</label>
+                <input type="text" formControlName="city" placeholder="Tunis" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Code postal *</label>
+                <input type="text" formControlName="zipCode" placeholder="1000" />
+              </div>
+              <div class="form-group">
+                <label>Pays *</label>
+                <input type="text" formControlName="country" placeholder="Tunisie" />
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="form-section">
+          <h3>💳 Mode de paiement</h3>
+          <div class="payment-options">
+            <label
+              *ngFor="let pm of paymentMethods"
+              class="payment-option"
+              [class.selected]="selectedPayment === pm.value"
+            >
+              <input type="radio" [value]="pm.value" [(ngModel)]="selectedPayment" />
+              <span class="pm-icon">{{ pm.icon }}</span>
+              <span class="pm-label">{{ pm.label }}</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>📝 Notes (optionnel)</h3>
+          <textarea [(ngModel)]="notes" placeholder="Instructions spéciales..." class="notes-input" rows="3"></textarea>
+        </div>
+
+      </div>
+
+      <!-- Résumé -->
+      <div class="order-summary">
+        <h3>Récapitulatif</h3>
+        <div class="summary-items">
+          <div class="summary-item" *ngFor="let item of cart.items">
+            <img [src]="item.productImage || 'assets/no-image.png'" [alt]="item.productName" />
+            <div>
+              <p class="si-name">{{ item.productName }}</p>
+              <p class="si-qty">Qté : {{ item.quantity }}</p>
+            </div>
+            <span class="si-price">{{ item.subtotal | number:'1.2-2' }} DT</span>
+          </div>
+        </div>
+        <div class="summary-totals">
+          <div class="st-row"><span>Sous-total</span><span>{{ cart.totalPrice | number:'1.2-2' }} DT</span></div>
+          <div class="st-row"><span>Livraison</span><span>7.00 DT</span></div>
+          <div class="st-row total-row">
+            <span>Total</span>
+            <span>{{ (cart.totalPrice + 7) | number:'1.2-2' }} DT</span>
+          </div>
+        </div>
+
+        <div class="alert-error" *ngIf="error">{{ error }}</div>
+
+        <button
+          class="btn-place-order"
+          (click)="placeOrder()"
+          [disabled]="loading || addressForm.invalid"
+        >
+          {{ loading ? '⏳ Traitement...' : '✅ Confirmer la commande' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

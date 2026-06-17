@@ -1,0 +1,68 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">🔥 Nouveautés 2024</span>
+    <h1>Votre boutique<br/><span class="highlight">en ligne</span> préférée</h1>
+    <p>Des milliers de produits livrés à votre porte en 24h</p>
+    <div class="hero-actions">
+      <a routerLink="/products" class="btn-primary" >Découvrir les produits</a>
+      <a routerLink="/auth/register" class="btn-outline"*ngIf="!authService.isLoggedIn()">Créer un compte gratuit</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>10k+</span><p>Produits</p></div>
+      <div class="stat"><span>50k+</span><p>Clients</p></div>
+      <div class="stat"><span>24h</span><p>Livraison</p></div>
+    </div>
+  </div>
+  <div class="hero-visual">🛍️</div>
+</section>
+
+<!-- PRODUITS VEDETTES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Produits Vedettes</h2>
+      <a routerLink="/products" class="see-all">Voir tout →</a>
+    </div>
+
+    <!-- Skeletons -->
+    <div class="featured-grid" *ngIf="loading">
+      <div class="skeleton-card" *ngFor="let i of [1,2,3]"></div>
+    </div>
+
+    <!-- ✅ 3 colonnes égales sur toute la largeur -->
+    <div class="featured-grid" *ngIf="!loading">
+      <app-product-card *ngFor="let p of featured" [product]="p"></app-product-card>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Nos Catégories</h2>
+    <div class="categories-grid">
+      <a
+        *ngFor="let cat of categories"
+        [routerLink]="['/products']"
+        [queryParams]="{categoryId: cat.id}"
+        class="cat-card"
+      >
+        <span class="cat-icon">{{ getCatIcon(cat.name) }}</span>
+        <span class="cat-name">{{ cat.name }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="container">
+    <div class="banner-inner">
+      <div><h3>🚚 Livraison Gratuite</h3><p>Sur commandes supérieures à 99 DT</p></div>
+      <div><h3>🔄 Retours Faciles</h3><p>30 jours pour changer d'avis</p></div>
+      <div><h3>🔒 Paiement Sécurisé</h3><p>SSL 256-bit</p></div>
+      <div><h3>💬 Support 24/7</h3><p>On est là pour vous aider</p></div>
+    </div>
+  </div>
+</section>

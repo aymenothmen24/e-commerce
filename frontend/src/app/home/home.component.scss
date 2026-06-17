@@ -1,0 +1,114 @@
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  min-height: 500px;
+}
+.hero-content { max-width: 580px; }
+.hero-tag {
+  display: inline-block;
+  background: rgba(233,69,96,0.15); color: #e94560;
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 0.85rem; font-weight: 600;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(233,69,96,0.3);
+}
+.hero-content h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: #fff; line-height: 1.15; margin: 0 0 1rem;
+}
+.highlight { color: #e94560; }
+.hero-content p { color: rgba(255,255,255,0.6); font-size: 1.1rem; margin-bottom: 2rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.btn-primary {
+  padding: 0.875rem 2rem; background: #e94560; color: #fff;
+  text-decoration: none; border-radius: 10px; font-weight: 600;
+  transition: all 0.2s;
+  &:hover { background: #c73652; transform: translateY(-1px); }
+}
+.btn-outline {
+  padding: 0.875rem 2rem; background: transparent; color: #fff;
+  text-decoration: none; border-radius: 10px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s;
+  &:hover { border-color: #fff; background: rgba(255,255,255,0.05); }
+}
+.hero-stats { display: flex; gap: 2.5rem; }
+.stat {
+  span { display: block; font-size: 1.75rem; font-weight: 800; color: #e94560; }
+  p { color: rgba(255,255,255,0.5); font-size: 0.85rem; margin: 2px 0 0; }
+}
+.hero-visual { font-size: 8rem; opacity: 0.15; }
+
+.section { padding: 4rem 1rem; }
+.container { max-width: 1280px; margin: 0 auto; }
+.section-header {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 2rem;
+}
+.section-title { font-size: 1.75rem; color: #fff; margin: 0 0 2rem; font-weight: 700; }
+.see-all {
+  color: #7b8cde; text-decoration: none; font-size: 0.9rem;
+  &:hover { text-decoration: underline; }
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1rem;
+}
+.cat-card {
+  background: #16213e;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 1.5rem 1rem;
+  text-align: center; text-decoration: none;
+  transition: all 0.2s;
+  display: flex; flex-direction: column;
+  gap: 0.5rem; align-items: center;
+  &:hover { border-color: #e94560; transform: translateY(-3px); background: #1a2550; }
+}
+.cat-icon { font-size: 2rem; }
+.cat-name { color: rgba(255,255,255,0.8); font-size: 0.85rem; font-weight: 500; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.skeleton-card {
+  height: 320px;
+  background: linear-gradient(90deg, #16213e 25%, #1a2550 50%, #16213e 75%);
+  background-size: 200% 100%;
+  border-radius: 12px;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+
+.banner {
+  background: linear-gradient(135deg, #0f3460, #16213e);
+  padding: 3rem 1rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.banner-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem; text-align: center;
+  h3 { color: #fff; font-size: 1rem; margin: 0 0 0.25rem; }
+  p { color: rgba(255,255,255,0.5); font-size: 0.85rem; margin: 0; }
+}
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  app-product-card {
+    width: 100%;
+
+    ::ng-deep .product-card {
+      height: 100%;
+    }
+  }
+}

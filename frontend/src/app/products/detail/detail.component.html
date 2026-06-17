@@ -1,0 +1,82 @@
+<div class="loading-page" *ngIf="loading"><div class="spinner"></div></div>
+
+<div class="product-page" *ngIf="!loading && product">
+  <div class="container">
+
+    <nav class="breadcrumb">
+      <a routerLink="/">Accueil</a> /
+      <a routerLink="/products">Produits</a> /
+      <a *ngIf="product.category"
+         [routerLink]="['/products']"
+         [queryParams]="{categoryId: product.category.id}">
+        {{ product.category.name }}
+      </a>
+      <span *ngIf="product.category"> / </span>
+      <span>{{ product.name }}</span>
+    </nav>
+
+    <div class="product-layout">
+
+      <!-- Image unique -->
+      <div class="product-gallery">
+        <div class="main-image">
+          <img [src]="product.images || 'assets/no-image.png'" [alt]="product.name" />
+          <span class="badge-discount" *ngIf="product.discountPrice">-{{ discountPercent }}%</span>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="product-info">
+        <h1 class="product-name">{{ product.name }}</h1>
+
+
+        <div class="price-block">
+          <span class="price-main">{{ product.effectivePrice | number:'1.2-2' }} DT</span>
+          <ng-container *ngIf="product.discountPrice">
+            <span class="price-original">{{ product.price | number:'1.2-2' }} DT</span>
+            <span class="price-save">
+              Économisez {{ (product.price - product.effectivePrice) | number:'1.2-2' }} DT
+            </span>
+          </ng-container>
+        </div>
+
+        <div class="stock-info" [class.out]="product.stock === 0" >
+          <ng-container *ngIf="product.stock > 0">
+            ✅ En stock ({{ product.stock }} disponible(s))
+          </ng-container>
+          <ng-container *ngIf="product.stock === 0">
+            ❌ Rupture de stock
+          </ng-container>
+        </div>
+
+        <div class="add-to-cart" *ngIf="product.stock > 0">
+  <div class="qty-control" *ngIf="!authService.isAdmin()">
+    <button (click)="decreaseQty()">−</button>
+    <input type="number" [(ngModel)]="qty" min="1" [max]="product.stock" />
+    <button (click)="increaseQty()">+</button>
+  </div>
+  <button class="btn-add-cart" (click)="addToCart()" [disabled]="adding" *ngIf="!authService.isAdmin()">
+    {{ adding ? '⏳ Ajout...' : '🛒 Ajouter au panier' }}
+  </button>
+</div>
+
+        <div class="success-toast" *ngIf="addedSuccess">✅ Produit ajouté au panier !</div>
+
+        <div class="product-desc">
+          <h3>Description</h3>
+          <p>{{ product.description }}</p>
+        </div>
+
+        <div class="product-meta">
+          <div><span>Catégorie</span><strong>{{ product.category?.name }}</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="not-found" *ngIf="!loading && !product">
+  <h2>Produit introuvable</h2>
+  <a routerLink="/products" class="btn-back">← Retour aux produits</a>
+</div>

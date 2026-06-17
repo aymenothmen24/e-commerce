@@ -1,0 +1,94 @@
+<div class="admin-page">
+  <div class="container">
+    <div class="page-header">
+      <h1>📦 Gestion des Commandes</h1>
+      <a routerLink="/admin/dashboard" class="btn-back">← Dashboard</a>
+    </div>
+
+    <div class="loading" *ngIf="loading"><div class="spinner"></div></div>
+
+    <div class="table-wrapper" *ngIf="!loading">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>N° Commande</th><th>Total</th><th>Paiement</th>
+            <th>Statut</th><th>Date</th><th>Voir</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <td><span class="order-num">{{ order.orderNumber }}</span></td>
+            <td><strong class="price">{{ (+order.totalAmount) | number:'1.2-2' }} DT</strong></td>
+            <td><span class="payment-badge">{{ order.paymentMethod }}</span></td>
+            <td>
+              <select class="status-select" [value]="order.status" (change)="changeStatus(order.id, $any($event.target).value)">
+                <option *ngFor="let s of statuses" [value]="s.value" [selected]="order.status === s.value">
+                  {{ s.label }}
+                </option>
+              </select>
+            </td>
+            <td><span class="date">{{ order.createdAt | date:'dd/MM/yy HH:mm' }}</span></td>
+            <td>
+              <!-- ✅ bouton au lieu du lien -->
+              <button class="btn-view" (click)="openModal(order)">👁️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Modal -->
+<div class="modal-overlay" *ngIf="selectedOrder" (click)="closeModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>Commande {{ selectedOrder.orderNumber }}</h3>
+      <button class="modal-close" (click)="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+
+  <div class="order-meta">
+    <span><strong>Client :</strong> {{ selectedOrder.clientName }}</span>
+    <span><strong>Adresse :</strong> {{ selectedOrder.shippingAddress }}</span>
+    <span><strong>NumeroTéléphone :</strong> {{ selectedOrder.phone }}</span>
+  </div>
+
+  <!-- ✅ loader pendant le chargement -->
+  <div class="loading" *ngIf="loadingModal">
+    <div class="spinner"></div>
+  </div>
+
+  <ng-container *ngIf="!loadingModal">
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Quantité</th>
+          <th>Prix unitaire</th>
+          <th>Sous-total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of selectedOrder.items">
+          <td>{{ item.productName}}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ (+item.priceAtOrder) | number:'1.2-2' }} DT</td>
+          <td>{{ (item.quantity * +item.priceAtOrder) | number:'1.2-2' }} DT</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="modal-totals">
+      <div class="mt-row"><span>Sous-total</span><span>{{ (+selectedOrder.subtotal) | number:'1.2-2' }} DT</span></div>
+      <div class="mt-row"><span>Livraison</span><span>{{ (+selectedOrder.shippingCost) | number:'1.2-2' }} DT</span></div>
+      <div class="mt-row"><span>Remise</span><span>-{{ (+selectedOrder.discountAmount) | number:'1.2-2' }} DT</span></div>
+      <div class="mt-row total"><span>Total</span><span>{{ (+selectedOrder.totalAmount) | number:'1.2-2' }} DT</span></div>
+    </div>
+  </ng-container>
+
+</div>
+  </div>
+</div>

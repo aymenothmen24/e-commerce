@@ -1,0 +1,98 @@
+.admin-page { padding:2rem 1rem; min-height:80vh; }
+.container { max-width:1300px; margin:0 auto; }
+.page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; }
+.page-header h1 { color:#fff; font-size:1.75rem; margin:0; }
+.btn-back { padding:0.6rem 1rem; background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.7); text-decoration:none; border-radius:8px; font-size:0.875rem; border:1px solid rgba(255,255,255,0.1); }
+.loading { display:flex; justify-content:center; padding:5rem; }
+.spinner { width:48px; height:48px; border:3px solid rgba(255,255,255,0.1); border-top-color:#e94560; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.table-wrapper { overflow-x:auto; }
+.data-table { width:100%; border-collapse:collapse; }
+.data-table th { padding:0.875rem 1rem; text-align:left; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:rgba(255,255,255,0.4); border-bottom:1px solid rgba(255,255,255,0.08); }
+.data-table td { padding:0.875rem 1rem; border-bottom:1px solid rgba(255,255,255,0.04); vertical-align:middle; }
+.order-num { color:#7b8cde; font-weight:700; font-size:0.85rem; font-family:monospace; }
+.price { color:#e94560; }
+.payment-badge { font-size:0.78rem; padding:3px 8px; border-radius:4px; background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.6); }
+.date { color:rgba(255,255,255,0.4); font-size:0.8rem; }
+.status-select { padding:4px 8px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:#fff; font-size:0.8rem; cursor:pointer; outline:none; }
+.btn-view { width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.07); border-radius:6px; text-decoration:none; font-size:0.9rem; &:hover { background:rgba(255,255,255,0.12); } }
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 1rem;
+}
+
+.modal {
+  background: #1a1a2e;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  width: 100%; max-width: 600px;
+  max-height: 90vh; overflow-y: auto;
+
+  &-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    h3 { color: #fff; font-size: 1rem; font-weight: 500; font-family: monospace; }
+  }
+
+  &-close {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; color: rgba(255,255,255,0.5); cursor: pointer;
+    &:hover { background: rgba(233,69,96,0.2); border-color: #e94560; color: #e94560; }
+  }
+
+  &-body { padding: 1.2rem 1.4rem; }
+}
+
+.order-meta {
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem;
+  margin-bottom: 1.2rem; padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  span { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+  strong { color: rgba(255,255,255,0.7); }
+}
+
+.items-table {
+  width: 100%; border-collapse: collapse; margin-bottom: 1.2rem;
+  th {
+    padding: 0.6rem 0.75rem; text-align: left;
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.35);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  td {
+    padding: 0.65rem 0.75rem; font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    &:first-child { color: #fff; font-weight: 500; }
+  }
+  tr:last-child td { border-bottom: none; }
+}
+
+.modal-totals {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px; padding: 0.85rem 1rem;
+
+  .mt-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.83rem; color: rgba(255,255,255,0.5); padding: 0.3rem 0;
+
+    &.total {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 0.4rem; padding-top: 0.65rem;
+      color: #fff; font-size: 0.95rem; font-weight: 500;
+      span:last-child { color: #e94560; font-weight: 700; }
+    }
+  }
+}
+.status-select option {
+  background-color: #16213e; /* La couleur de fond sombre de votre thème */
+  color: #fff;               /* Le texte en blanc */
+}

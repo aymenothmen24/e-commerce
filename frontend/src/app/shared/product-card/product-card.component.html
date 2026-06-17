@@ -1,0 +1,31 @@
+<div class="product-card">
+  <a [routerLink]="['/products', product.id]" class="card-img-link">
+    <img
+      [src]="product.images || 'assets/no-image.png'"
+      [alt]="product.name"
+      class="card-img"
+    />
+    <span class="badge-discount" *ngIf="product.discountPrice">-{{ discountPercent }}%</span>
+    <div class="badge-out" *ngIf="product.stock === 0">Rupture de stock</div>
+  </a>
+
+  <div class="card-body">
+    <p class="card-category">{{ product.category?.name }}</p>
+    <a [routerLink]="['/products', product.id]" class="card-title">{{ product.name }}</a>
+
+
+    <div class="card-footer">
+      <div class="card-price">
+        <span class="price-old" *ngIf="product.discountPrice">{{ product.price | number:'1.2-2' }} DT</span>
+        <span class="price-current">{{ product.effectivePrice | number:'1.2-2' }} DT</span>
+      </div>
+      <button
+        class="btn-add"
+        [disabled]="product.stock === 0 || adding"
+        (click)="addToCart()" *ngIf="!authService.isAdmin()"
+      >
+        {{ adding ? '...' : '+ Panier' }}
+      </button>
+    </div>
+  </div>
+</div>

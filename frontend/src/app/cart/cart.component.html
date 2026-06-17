@@ -1,0 +1,50 @@
+<div class="cart-page">
+  <div class="container">
+    <h1 class="page-title">🛒 Mon Panier</h1>
+
+    <div class="loading" *ngIf="loading"><div class="spinner"></div></div>
+
+    <div class="empty-cart" *ngIf="!loading && (!cart || cart.items.length === 0)">
+      <span>🛒</span>
+      <h3>Votre panier est vide</h3>
+      <p>Découvrez nos produits et ajoutez-en à votre panier.</p>
+      <a routerLink="/products" class="btn-shop">Continuer mes achats</a>
+    </div>
+
+    <div class="cart-layout" *ngIf="!loading && cart && cart.items.length > 0">
+      <div class="cart-items">
+        <div class="cart-item" *ngFor="let item of cart.items">
+          <img [src]="item.productImage || 'assets/no-image.png'" [alt]="item.productName" class="item-img" />
+          <div class="item-info">
+            <h4 class="item-name">{{ item.productName }}</h4>
+            <p class="item-price">{{ item.unitPrice | number:'1.2-2' }} DT / unité</p>
+          </div>
+          <div class="qty-control">
+            <button (click)="updateQty(item.id, item.quantity - 1)" [disabled]="item.quantity <= 1">−</button>
+            <span>{{ item.quantity }}</span>
+            <button (click)="updateQty(item.id, item.quantity + 1)" [disabled]="item.quantity >= item.availableStock">+</button>
+          </div>
+          <div class="item-subtotal">{{ item.subtotal | number:'1.2-2' }} DT</div>
+          <button class="btn-remove" (click)="removeItem(item.id)">🗑️</button>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <h3>Résumé</h3>
+        <div class="summary-row">
+          <span>Sous-total ({{ cart.totalItems }} articles)</span>
+          <strong>{{ cart.totalPrice | number:'1.2-2' }} DT</strong>
+        </div>
+        <div class="summary-row"><span>Livraison</span><strong>7.00 DT</strong></div>
+        <div class="summary-total">
+          <span>Total</span>
+          <strong>{{ (cart.totalPrice + 7) | number:'1.2-2' }} DT</strong>
+        </div>
+        <a routerLink="/checkout" class="btn-checkout">Passer la commande →</a>
+        <a routerLink="/products" class="btn-continue">← Continuer mes achats</a>
+        <button (click)="clearCart()" class="btn-clear">Vider le panier</button>
+      </div>
+    </div>
+
+  </div>
+</div>
